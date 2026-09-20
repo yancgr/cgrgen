@@ -11,14 +11,6 @@
     <FIXPT>X</FIXPT>
     <UNICODE>X</UNICODE>
    </VSEOCLASS>
-   <DESCRIPTIONS_SUB>
-    <SEOSUBCOTX>
-     <CMPNAME>DECRYPT</CMPNAME>
-     <SCONAME>CX_SEC_SXML_ENCRYPT_ERROR</SCONAME>
-     <LANGU>E</LANGU>
-     <DESCRIPT>SXML Encryption Error</DESCRIPT>
-    </SEOSUBCOTX>
-   </DESCRIPTIONS_SUB>
   </asx:values>
  </asx:abap>
 </abapGit>

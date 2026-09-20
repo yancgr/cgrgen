@@ -1,0 +1,4 @@
+# Internal signing objects must not be added to the runtime repository.
+/src/#cgr#license_admin/
+# Review archives may contain internal source or customer license data.
+/*.zip

@@ -5,7 +5,10 @@
    <NAME>cgrgen</NAME>
    <MASTER_LANGUAGE>E</MASTER_LANGUAGE>
    <STARTING_FOLDER>/src/</STARTING_FOLDER>
-   <FOLDER_LOGIC>PREFIX</FOLDER_LOGIC>
+   <FOLDER_LOGIC>FULL</FOLDER_LOGIC>
+   <IGNORE>
+    <item>/src/#cgr#license_admin/*</item>
+   </IGNORE>
   </DATA>
  </asx:values>
 </asx:abap>
