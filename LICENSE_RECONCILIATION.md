@@ -72,11 +72,18 @@ and installer also deserves a separate authorization review.
 
 ## Required checks before any pull
 
-1. This branch must be reviewed and explicitly published first. Do not pull
+1. Review this branch before merging or importing it. Do not pull
    the old `main` into CGD to reconcile SAP-only changes.
-2. Confirm the installed abapGit handles the namespaced directory ignore:
-   `/src/#cgr#license_admin/*`. Current upstream filters matching local and
-   remote files, but installed-version behavior has not been verified here.
+2. Use the compatible directory ignore `/src/+cgr+license_admin/*`.
+   CGD's installed abapGit 1.131.0 passes patterns directly to ABAP `CP`,
+   where `#` is an escape character. The original literal-hash pattern did
+   not exclude the admin objects on that version. Each `+` matches one
+   character, including the namespace hash, without requiring version-specific
+   escaping. The user applied this pattern in CGD and the refreshed comparison
+   explicitly reported all four admin objects as ignored. The visible runtime
+   objects showed no differences; the remaining visible configuration difference
+   motivated this Git-side correction. The Git `.gitignore` uses different pattern syntax
+   and deliberately retains its literal `/src/#cgr#license_admin/` rule.
 3. Inspect abapGit's comparison before importing. It must propose no deletion
    or change of `/CGR/LICENSE_ADMIN`, its signer/generator, or `/CGR/GEN_LIC`.
    Stop if any such action appears. Also stop for unexpected object deletion,
@@ -93,8 +100,11 @@ Ignoring admin files does **not** make their package available to a second
 overlapping abapGit repository. The `/CGR/GEN` repository still owns its
 subpackage tree. A separately registered private admin repository requires
 an agreed ownership redesign. Do not turn on `Ignore Sub-Packages` now:
-that would also exclude the runtime package. No SAP package/repository
-settings were changed for this review branch.
+that would also exclude the runtime package. No SAP package assignments or
+ABAP objects were changed for this review branch. For the comparison, the user
+selected the review branch in CGD and updated abapGit's folder logic to FULL
+and its admin ignore pattern. No SAP object pull was performed as part of
+this configuration correction.
 
 Relevant upstream references:
 
